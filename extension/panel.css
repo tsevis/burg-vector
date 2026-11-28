@@ -1,182 +1,266 @@
-/* Burg Vector — a chiselled graphite instrument: an engraved masthead, a light plaque for the
-   effect name, a deep preview well and glossy black controls you drag across. */
+/* Burg Vector — Mac OS X 10.0 Aqua. Pinstriped surface; lickable jelly controls built in three
+   layers: a saturated body that brightens towards a glow at the foot, a crisp specular gloss
+   over the top half, and a dark rim with a soft drop shadow. Blue gel marks the chosen and the
+   default control; popups carry a blue arrow cap; sliders have a blue jelly knob. */
 :root {
-  color-scheme:dark;
-  /* Tsevis studio blues (#3562a0, #49639e) and brushed silver. */
-  --studio:#3562a0; --studio-2:#49639e; --studio-light:#8fb2e6; --studio-glow:rgba(110,155,225,.5);
-  --silver-hi:#f4f6f9; --silver:#c9cfd8; --silver-lo:#8e97a4;
-  --stone-hi:#5a5e65; --stone:#383b40; --stone-lo:#1f2125; --edge-hi:rgba(235,242,252,.24); --edge-lo:rgba(0,0,0,.62);
-  --plate:var(--silver); --plate-lo:var(--silver-lo); --plate-ink:#1a2a44;
-  --pill:#0b0c0e; --pill-hi:#33363d; --pill-ink:#f1f4f8;
-  --ember:var(--studio-light); --ember-soft:var(--studio-glow); --muted:#b4bbc6; --heading:#dfe5ee;
-  --well:#050506; --pill-h:21px; --serif:"Hoefler Text","Palatino","Palatino Linotype","Book Antiqua",Georgia,serif;
-  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
-  font:12px/1.3 var(--sans); color:var(--pill-ink);
+  color-scheme:light;
+  --ui:"Lucida Grande","Lucida Sans Unicode","Helvetica Neue",Arial,sans-serif;
+  --pinstripe:repeating-linear-gradient(180deg,#fdfdfd 0 2px,#e4e4e4 2px 4px);
+  /* Clear (white) jelly. */
+  --clear-body:
+    radial-gradient(ellipse 75% 60% at 50% 100%,rgba(255,255,255,1),rgba(255,255,255,0)),
+    linear-gradient(180deg,#8f8f8f 0,#a8a8a8 25%,#c2c2c2 50%,#e2e2e2 76%,#ffffff 100%);
+  --clear-rim:#5f5f5f;
+  /* Blue (Aqua) jelly. */
+  --blue-body:
+    radial-gradient(ellipse 75% 62% at 50% 100%,rgba(196,241,255,.95),rgba(120,200,255,0)),
+    linear-gradient(180deg,#0a3fa6 0,#1557c9 22%,#2f7ee8 55%,#5aaefc 82%,#8fd3ff 100%);
+  --blue-rim:#06296e;
+  /* The specular gloss: bright at the top, a crisp lower edge. */
+  --gloss:linear-gradient(180deg,rgba(255,255,255,.97) 0,rgba(255,255,255,.78) 45%,rgba(255,255,255,.5) 100%);
+  --gloss-blue:linear-gradient(180deg,rgba(255,255,255,.92) 0,rgba(255,255,255,.55) 45%,rgba(255,255,255,.22) 100%);
+  --rim-shadow:0 1px 1px rgba(0,0,0,.35),0 2px 4px rgba(0,0,0,.18),inset 0 1px 1px rgba(0,0,0,.28);
+  --arrows:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='13'%3E%3Cpath d='M4 .8L7.4 5H.6zM4 12.2L.6 8h6.8z' fill='%23fff'/%3E%3C/svg%3E");
+  --ink:#000; --muted:#3c3c3c; --select:#3875d7; --focus:rgba(84,152,235,.8); --glass:#000;
+  --well:var(--glass); --pill-h:25px;
+  font:12px/1.3 var(--ui); color:var(--ink);
 }
-body.large {--pill-h:32px; font-size:13.5px}
+body.large {--pill-h:34px; font-size:13.5px}
 * {box-sizing:border-box}
-html,body {margin:0;height:100%;overflow:hidden;background:var(--stone-lo)}
+html,body {margin:0;height:100%;overflow:hidden;background:#f2f2f2}
 button,select,input {font:inherit;color:inherit}
 button {cursor:pointer}
-button:disabled {opacity:.4;cursor:default}
-:focus-visible {outline:2px solid var(--ember);outline-offset:2px}
+button:disabled {opacity:.5;cursor:default}
+:focus-visible {outline:3px solid var(--focus);outline-offset:1px}
 
-/* Stone body with grain and a raised, chiselled rim. */
-.frame {
-  height:100vh;display:flex;flex-direction:column;gap:7px;padding:9px 10px 8px;
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .47 0 0 0 0 .49 0 0 0 0 .53 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
-    linear-gradient(160deg,var(--stone-hi),var(--stone) 38%,var(--stone-lo));
-  box-shadow:inset 2px 2px 0 var(--edge-hi),inset -2px -2px 0 var(--edge-lo),inset 0 0 0 6px rgba(0,0,0,.12);
-}
+/* The window: pinstripes. */
+.frame {height:100vh;display:flex;flex-direction:column;gap:8px;padding:10px 11px 8px;background:var(--pinstripe)}
 
-/* Masthead: emblem orb, engraved name, effect plaque. */
+/* Jelly: body, rim and shadow on the element; the gloss in ::before, under the label. */
+.pill,.mode,.plaque,.orb,.glyph,#compare {position:relative;isolation:isolate;border:1px solid var(--clear-rim);
+  background:var(--clear-body);box-shadow:var(--rim-shadow)}
+.pill::before,.mode::before,.plaque::before,#compare::before {content:"";position:absolute;z-index:-1;left:4px;right:4px;top:1px;height:47%;
+  border-radius:999px 999px 3px 3px / 999px 999px 2px 2px;background:var(--gloss);pointer-events:none}
+.orb::before,.glyph::before {content:"";position:absolute;z-index:-1;left:15%;right:15%;top:4%;height:44%;
+  border-radius:50% 50% 42% 42% / 70% 70% 30% 30%;background:var(--gloss);pointer-events:none}
+/* Blue jelly. */
+.mode[aria-pressed=true],.pill.accent,.scrub.scrubbing,.orb[aria-pressed=true],.orb[aria-expanded=true],.glyph.apply,#compare[aria-pressed=true] {
+  background:var(--blue-body);border-color:var(--blue-rim)}
+.pill:active:not(.scrub),.mode:active,#compare:active {background:var(--blue-body);border-color:var(--blue-rim)}
+
+.mode[aria-pressed=true]::before,.pill.accent::before,.scrub.scrubbing::before,.orb[aria-pressed=true]::before,.orb[aria-expanded=true]::before,
+.glyph.apply::before,#compare[aria-pressed=true]::before,.pill:active:not(.scrub)::before,.mode:active::before,#compare:active::before {background:var(--gloss-blue)}
+
+/* Masthead: balloon logo, the name, the effect in an Aqua popup. */
 .frame > * {flex:none}
-.masthead {display:flex;align-items:center;gap:9px;min-width:0}
-.emblem {flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--silver-hi);
-  background:radial-gradient(circle at 34% 28%,#a9c3ea,var(--studio-2) 42%,var(--studio) 62%,#13243f 92%);
-  box-shadow:0 2px 5px rgba(0,0,0,.6),inset 0 1px 1px rgba(255,255,255,.35)}
-.emblem svg {width:22px;height:22px;filter:drop-shadow(0 1px 0 rgba(0,0,0,.7))}
-.brand {flex:none;font:700 17px/1 var(--sans);letter-spacing:-.4px;color:var(--silver);
-  text-shadow:0 1px 0 rgba(255,255,255,.18),0 -1px 0 rgba(0,0,0,.75)}
-.brand span {color:var(--silver-hi)}
-.plaque {position:relative;flex:1;min-width:0;padding:6px 10px;border-radius:3px;text-align:right;
-  background:linear-gradient(180deg,var(--silver-hi),var(--plate) 52%,var(--plate-lo));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(0,0,0,.25),0 1px 3px rgba(0,0,0,.55)}
-#effect-name {display:block;font:italic 700 17px/1.1 var(--serif);color:var(--plate-ink);
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 0 rgba(255,255,255,.55)}
-.plaque::after {content:"▾";position:absolute;right:4px;bottom:2px;font-size:8px;color:#4d5b72}
-.plaque select {position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.masthead {display:flex;align-items:center;gap:8px;min-width:0}
+.logo {flex:none;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:none;display:grid;place-items:center}
+.logo img {width:46px;height:46px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45));transition:transform .12s,filter .12s}
+.logo:hover img {transform:scale(1.06);filter:drop-shadow(0 2px 2px rgba(0,0,0,.45)) drop-shadow(0 0 6px rgba(84,152,235,.9))}
+.brand {flex:none;font:bold 18px/1 var(--ui);letter-spacing:-.5px;color:#000;text-shadow:0 1px 0 #fff}
+.brand span {font-weight:normal;color:#333}
+.plaque {flex:1;min-width:0;height:28px;padding:0 36px 0 16px;border-radius:999px;display:flex;align-items:center}
+.plaque::before {right:30px}
+#effect-name {display:block;width:100%;font:bold 14px/1 var(--ui);color:#000;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* The popup's blue cap with its double arrow. */
+.plaque::after {content:"";position:absolute;top:-1px;right:-1px;bottom:-1px;width:28px;border-radius:0 999px 999px 0;
+  border:1px solid var(--blue-rim);box-shadow:inset 0 1px 1px rgba(0,0,0,.3);
+  background:
+    var(--arrows) 42% 50%/8px 13px no-repeat,
+    linear-gradient(180deg,transparent 0 1px,rgba(255,255,255,.95) 1px,rgba(255,255,255,.6) 48%,transparent 48.5%) 0 0/calc(100% - 4px) 100% no-repeat,
+    var(--blue-body)}
+.plaque select {position:absolute;inset:0;z-index:2;opacity:0;cursor:pointer;width:100%}
 
-/* Mode tabs. */
-.modes {display:flex;align-items:center;gap:6px}
-.mode {border:0;padding:3px 12px;border-radius:12px;font:italic 700 12.5px/1.4 var(--serif);color:#cfd6e0;
-  background:linear-gradient(180deg,#2c2b29,#191817);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 1px 2px rgba(0,0,0,.6)}
-.mode[aria-pressed=true] {color:var(--studio);background:linear-gradient(180deg,var(--silver-hi),var(--silver) 55%,var(--silver-lo));
-  box-shadow:0 0 9px var(--ember-soft),inset 0 1px 0 rgba(255,255,255,.45)}
-.options {margin-left:auto;border:0;background:none;color:var(--muted);font:700 10.5px var(--sans);letter-spacing:.6px;text-transform:uppercase}
-.options:hover {color:#fff}
+/* Modes: an Aqua tab control. */
+.modes {display:flex;align-items:center;gap:0}
+.mode {height:23px;padding:0 18px;font:13px/1 var(--ui);color:#000}
+.mode#mode-tweak {border-radius:999px 0 0 999px;border-right-color:rgba(0,0,0,.45)}
+.mode#mode-explore {border-radius:0 999px 999px 0;border-left-width:0}
+.mode#mode-tweak::before {right:0}
+.mode#mode-explore::before {left:0}
+.options {margin-left:auto;border:0;background:none;color:#000;font:11px var(--ui)}
+.options:hover {color:var(--select)}
 
-/* The preview well, sunk into the stone. */
-.well {position:relative;border-radius:4px;padding:15px 7px 0;background:rgba(0,0,0,.2);
-  box-shadow:inset 1px 1px 2px var(--edge-lo),inset -1px -1px 0 var(--edge-hi)}
-.tools {position:absolute;top:-10px;left:12px;right:12px;display:flex;gap:7px;z-index:2}
+/* The preview: an Aqua group box holding a black screen. */
+.well {position:relative;border-radius:6px;padding:18px 8px 0;background:rgba(0,0,0,.055);
+  border:1px solid rgba(0,0,0,.22);border-bottom-color:rgba(0,0,0,.12);box-shadow:inset 0 1px 0 rgba(0,0,0,.06),0 1px 0 rgba(255,255,255,.95)}
+.tools {position:absolute;top:-12px;left:10px;right:10px;display:flex;gap:6px;z-index:2}
 .tools-gap {flex:1}
-.orb {width:23px;height:23px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;color:var(--silver);
-  background:radial-gradient(circle at 35% 30%,#767c86,#2b2e33 60%,#0c0d0f);
-  box-shadow:0 2px 4px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.3)}
-.orb svg {width:14px;height:14px;fill:currentColor}
-.orb:hover:not(:disabled),.orb[aria-pressed=true],.orb[aria-expanded=true] {color:var(--ember);box-shadow:0 0 8px var(--ember-soft),0 2px 4px rgba(0,0,0,.7)}
-.canvas {position:relative;border-radius:2px;overflow:hidden;background:var(--well);
-  box-shadow:inset 0 3px 9px rgba(0,0,0,.85),0 0 0 1px rgba(0,0,0,.6)}
-.canvas.bg-black {--well:#050506}
+.orb {width:24px;height:24px;padding:0;border-radius:50%;display:grid;place-items:center;color:#000;
+  background:
+    radial-gradient(circle at 50% 100%,rgba(255,255,255,1),rgba(255,255,255,0) 60%),
+    radial-gradient(circle at 50% 40%,#bdbdbd,#d6d6d6 55%,#f2f2f2 90%)}
+.orb svg {width:13px;height:13px;fill:currentColor;position:relative}
+.orb[aria-pressed=true],.orb[aria-expanded=true] {
+  background:radial-gradient(circle at 50% 100%,rgba(196,241,255,1),rgba(120,200,255,0) 62%),radial-gradient(circle at 50% 40%,#1557c9,#2f7ee8 55%,#7cc6ff 92%)}
+.canvas {position:relative;border-radius:3px;overflow:hidden;background:var(--well);border:1px solid #3a3a3a;
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.85),0 1px 0 rgba(255,255,255,.95)}
+.canvas.bg-black {--well:#000}
 .canvas.bg-white {--well:#f7f5f0}
 .canvas.bg-gray {--well:#8c8a86}
 .canvas.bg-checker {background:repeating-conic-gradient(#d9d7d2 0 25%,#fbfaf7 0 50%) 0 0/16px 16px}
 #preview {position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none}
 #preview.panning {cursor:grab}
-#prompt:not([hidden]) {position:absolute;inset:0;display:grid;place-items:center;padding:18px;text-align:center;color:var(--muted);pointer-events:none}
+#prompt:not([hidden]) {position:absolute;inset:0;display:grid;place-items:center;padding:18px;text-align:center;color:#9a9a9a;pointer-events:none}
 .canvas.bg-white #prompt,.canvas.bg-checker #prompt {color:#55524c}
-.stage-bar {display:flex;align-items:center;justify-content:space-between;padding:4px 2px 5px;color:var(--muted);font-size:10.5px}
-#compare {border:0;background:none;color:var(--silver);padding:0 2px;font-size:10.5px}
-#compare[aria-pressed=true] {color:var(--ember)}
+.stage-bar {display:flex;align-items:center;justify-content:space-between;padding:6px 2px 7px;color:var(--muted);font:11px var(--ui)}
+#compare {height:19px;padding:0 11px;border-radius:999px;color:#000;font:11px/1 var(--ui)}
 
 /* Explore: a three-by-three family around the current settings. */
 .explore {position:absolute;inset:0;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:3px;padding:3px;background:var(--well)}
 .explore[hidden],.drawer[hidden],.explore-bar[hidden] {display:none}
-.tile {position:relative;min-width:0;min-height:0;padding:0;border:1px solid rgba(255,255,255,.1);border-radius:2px;background:transparent;overflow:hidden}
+.tile {position:relative;min-width:0;min-height:0;padding:0;border:1px solid #333;border-radius:2px;background:transparent;overflow:hidden}
 .tile svg {display:block;width:100%;height:100%}
-.tile:hover {border-color:var(--ember)}
-.tile.parent {border-color:var(--ember);box-shadow:inset 0 0 0 1px var(--ember)}
-.tile .failed {position:absolute;inset:0;display:grid;place-items:center;padding:4px;font-size:9px;color:#8f8a80;text-align:center}
+.tile:hover {border-color:#6fa8f0}
+.tile.parent {border:2px solid var(--select);box-shadow:0 0 7px rgba(84,152,235,.9)}
+.tile .failed {position:absolute;inset:0;display:grid;place-items:center;padding:4px;font-size:9px;color:#9a9a9a;text-align:center}
 .explore-bar {display:flex;align-items:center;gap:8px}
 .explore-bar .pill {flex:1}
 
-/* Presets drawer. */
-.drawer {padding:8px;border-radius:4px;background:rgba(0,0,0,.28);box-shadow:inset 1px 1px 3px var(--edge-lo)}
+/* Presets drawer: a white list box with blue selection. */
+.drawer {padding:8px;border-radius:6px;background:rgba(255,255,255,.75);border:1px solid rgba(0,0,0,.25);box-shadow:inset 0 1px 2px rgba(0,0,0,.18)}
 .preset-list {display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:6px}
-.preset-list.text {grid-template-columns:1fr}
-.preset {min-width:0;padding:3px;border:1px solid rgba(255,255,255,.1);border-radius:3px;background:#0c0c0d;color:var(--pill-ink);text-align:center}
+.preset-list.text {grid-template-columns:1fr;gap:0}
+.preset {min-width:0;padding:3px;border:1px solid #6a6a6a;border-radius:3px;background:#000;color:#eee;text-align:center}
 .preset svg {display:block;width:100%;aspect-ratio:1;margin-bottom:2px}
-.preset span {display:block;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.preset-list.text .preset {text-align:left;padding:5px 8px}
-.preset[aria-current=true] {border-color:var(--ember)}
-.preset:hover {border-color:#9a948a}
+.preset span {display:block;font:10px var(--ui);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.preset-list.text .preset {text-align:left;padding:4px 8px;border:0;border-radius:0;background:transparent;color:#000}
+.preset-list.text .preset:nth-child(even) {background:#edf3fe}
+.preset[aria-current=true] {border-color:var(--select);box-shadow:0 0 0 2px var(--select)}
+.preset-list.text .preset[aria-current=true] {background:var(--select);color:#fff;box-shadow:none}
+.preset:hover {border-color:#6fa8f0}
 .save-form {display:flex;gap:6px;margin-top:8px}
-.save-form input {flex:1;min-width:0;padding:3px 7px;border:0;border-radius:3px;background:#111;color:#fff;box-shadow:inset 0 1px 3px #000}
+.save-form input {flex:1;min-width:0;padding:3px 6px;border:1px solid #7a7a7a;border-top-color:#555;background:#fff;color:#000;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.35)}
 
-/* Controls: italic headings and glossy black pills. */
+/* Controls: disclosure headings and jelly capsules with an Aqua slider along the foot. */
 /* Spare height goes to the preview; when space runs short the preview gives way first,
    then the settings scroll. */
 .frame > .well {flex:1 12 auto;min-height:150px;display:flex;flex-direction:column}
 .well > .canvas {flex:1 1 auto;min-height:110px;height:clamp(110px,28vh,250px)}
-.frame > .controls {flex:0 1 auto;min-height:60px;overflow-y:auto;overflow-x:hidden;margin:0 -6px;padding:2px 6px 4px}
-.controls {display:flex;flex-direction:column;gap:5px}
-.controls::-webkit-scrollbar {width:8px}
-.controls::-webkit-scrollbar-thumb {border-radius:4px;background:rgba(201,207,216,.28)}
-.controls::-webkit-scrollbar-thumb:hover {background:rgba(201,207,216,.45)}
-/* Section headings fold their section; the fold is remembered. */
-.section h3 {margin:0 0 3px;font:inherit}
-.section h3 button {display:flex;align-items:center;justify-content:center;gap:5px;width:100%;padding:0;border:0;background:none;
-  font:italic 700 11.5px var(--serif);color:var(--heading);text-shadow:0 1px 0 rgba(0,0,0,.65)}
-.section h3 button::before {content:"▾";font:normal 8px var(--sans);color:var(--silver-lo);transition:transform .12s}
+.frame > .controls {flex:0 1 auto;min-height:60px;overflow-y:auto;overflow-x:hidden;margin:0 -6px;padding:3px 7px 5px}
+.controls {display:flex;flex-direction:column;gap:6px}
+/* Aqua scroller: a sunken white groove and a blue jelly thumb with a ribbed grip. */
+.controls::-webkit-scrollbar {width:15px}
+.controls::-webkit-scrollbar-track {border-radius:999px;border:1px solid rgba(0,0,0,.25);
+  background:linear-gradient(90deg,#b4b4b4 0,#dcdcdc 25%,#f6f6f6 60%,#fff 100%);box-shadow:inset 1px 1px 2px rgba(0,0,0,.25)}
+.controls::-webkit-scrollbar-thumb {border-radius:999px;border:1px solid var(--blue-rim);
+  background:
+    repeating-linear-gradient(180deg,rgba(6,41,110,.55) 0 1px,rgba(255,255,255,.55) 1px 2px,transparent 2px 3px) 50% 50%/6px 11px no-repeat,
+    linear-gradient(90deg,transparent 0 1px,rgba(255,255,255,.95) 1px,rgba(255,255,255,.55) 48%,transparent 48.5%) 0 0/100% 100% no-repeat,
+    radial-gradient(ellipse 60% 75% at 100% 50%,rgba(196,241,255,.95),rgba(120,200,255,0)),
+    linear-gradient(90deg,#0a3fa6 0,#1557c9 22%,#2f7ee8 55%,#5aaefc 82%,#8fd3ff 100%)}
+/* Section headings fold their section with a disclosure triangle; the fold is remembered. */
+.section h3 {margin:3px 0 4px;font:inherit}
+.section h3 button {display:flex;align-items:center;justify-content:flex-start;gap:6px;width:100%;padding:0 2px;border:0;background:none;
+  font:bold 12px var(--ui);color:#000}
+.section h3 button::before {content:"";flex:none;width:9px;height:9px;transition:transform .12s;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%238fb0e0'/%3E%3Cstop offset='1' stop-color='%23334f80'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M.5 1.5h8L4.5 8z' fill='url(%23g)' stroke='%23223a66' stroke-width='.8' stroke-linejoin='round'/%3E%3C/svg%3E") center/9px 9px no-repeat}
 .section.folded h3 button::before {transform:rotate(-90deg)}
 .section.folded .grid {display:none}
-.grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:5px 8px}
-.pill {position:relative;display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;height:var(--pill-h);
-  padding:0 9px;border:0;border-radius:3px;color:var(--pill-ink);font-weight:700;font-size:inherit;user-select:none;touch-action:none;
-  background:linear-gradient(180deg,var(--pill-hi),#141416 48%,var(--pill));
-  box-shadow:0 2px 3px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(0,0,0,.7)}
-.pill.small {height:24px;padding:0 12px}
-.pill.accent {background:linear-gradient(180deg,#7fa2d8,var(--studio-2) 55%,var(--studio));color:#fff}
-.scrub {cursor:ew-resize}
+.grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px 9px}
+.pill {display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;height:var(--pill-h);
+  padding:0 13px;border-radius:999px;color:#000;font:13px/1 var(--ui);user-select:none;touch-action:none}
+body.large .pill {font-size:14.5px}
+.pill.small {height:22px;padding:0 18px;font-size:12px}
+.pill.accent:not(:disabled) {animation:aqua-throb 1.6s ease-in-out infinite}
+.scrub {cursor:ew-resize;height:calc(var(--pill-h) + 7px);padding-bottom:13px}
+body.large .scrub {padding-bottom:15px}
 .pill-label {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.pill-value {flex:none;font:600 10.5px var(--sans);color:var(--silver);font-variant-numeric:tabular-nums}
+.pill-value {flex:none;font:11px var(--ui);color:#000;font-variant-numeric:tabular-nums}
 body:not(.numeric) .scrub:not(.scrubbing):not(:focus-visible) .pill-value {display:none}
 body:not(.numeric) .scrub {justify-content:center}
-.scrub.scrubbing {box-shadow:0 0 0 1px var(--ember),0 0 10px var(--ember-soft)}
-.scrub .meter {position:absolute;left:3px;right:3px;bottom:2px;height:2px;border-radius:1px;background:rgba(255,255,255,.08);pointer-events:none}
-.scrub .meter i {display:block;height:100%;border-radius:1px;background:var(--ember);opacity:.8}
-.pill input.entry {width:58px;height:19px;padding:0 4px;border:0;border-radius:2px;background:var(--silver-hi);color:#111;text-align:right}
+/* The value as an Aqua slider: a sunken groove, blue to the left of a jelly knob. */
+.scrub .meter {position:absolute;left:14px;right:14px;bottom:4px;height:4px;border-radius:999px;pointer-events:none;
+  background:linear-gradient(180deg,#8d8d8d,#c9c9c9 45%,#f2f2f2);box-shadow:inset 0 1px 1px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.7)}
+.scrub .meter i {position:relative;display:block;height:100%;border-radius:999px;
+  background:linear-gradient(180deg,#5aaefc,#1557c9);box-shadow:inset 0 1px 1px rgba(0,0,0,.3)}
+.scrub .meter i::after {content:"";position:absolute;right:-5px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;
+  border:1px solid var(--blue-rim);box-shadow:0 1px 1.5px rgba(0,0,0,.45);
+  background:
+    radial-gradient(ellipse 60% 42% at 50% 26%,rgba(255,255,255,.98),rgba(255,255,255,0)),
+    radial-gradient(circle at 50% 100%,#c4f1ff,#2f7ee8 55%,#0a3fa6)}
+.scrub.scrubbing .meter {background:rgba(0,0,0,.3)}
+.scrub.scrubbing .meter i {background:linear-gradient(180deg,#fff,#cfe9ff)}
+.pill input.entry {position:relative;width:58px;height:17px;padding:0 5px;border:1px solid #7a7a7a;border-top-color:#555;background:#fff;color:#000;text-align:right;
+  font:11px var(--ui);box-shadow:inset 0 1px 2px rgba(0,0,0,.35)}
 .pill select {position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
-.swatch {flex:none;width:17px;height:17px;border-radius:2px;border:1px solid #fff;box-shadow:0 0 0 1px #000}
+.swatch {flex:none;width:16px;height:16px;border:1px solid #fff;box-shadow:0 0 0 1px #555,0 1px 2px rgba(0,0,0,.4)}
 .pill input[type=color] {position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;border:0}
 .dial-row {grid-column:span 2;display:flex;align-items:center;gap:10px}
 .dial-row .pill {flex:1}
-.sphere {flex:none;position:relative;width:44px;height:44px;border-radius:50%;cursor:crosshair;touch-action:none;
-  background:radial-gradient(circle at var(--lx,30%) var(--ly,30%),#ffffff 0,#dfe8f5 9%,#9fb3cf 30%,var(--studio) 66%,#0c1830 100%);
-  box-shadow:0 3px 6px rgba(0,0,0,.7),inset 0 -3px 6px rgba(0,0,0,.45)}
+/* The light sphere: a blue Aqua marble, its highlight where the light is. */
+.sphere {flex:none;position:relative;width:48px;height:48px;border-radius:50%;cursor:crosshair;touch-action:none;border:1px solid var(--blue-rim);
+  background:
+    radial-gradient(ellipse 38% 26% at var(--lx,30%) var(--ly,30%),rgba(255,255,255,.98),rgba(255,255,255,0)),
+    radial-gradient(circle at 50% 100%,rgba(196,241,255,1),rgba(120,200,255,0) 55%),
+    radial-gradient(circle at 50% 45%,#0a3fa6,#1557c9 35%,#2f7ee8 70%,#5aaefc 100%);
+  box-shadow:0 2px 4px rgba(0,0,0,.45),inset 0 -2px 4px rgba(0,0,0,.2)}
 .sphere::after {content:"";position:absolute;left:var(--lx,30%);top:var(--ly,30%);width:9px;height:9px;margin:-4.5px;border-radius:50%;
-  border:1.5px solid #0c1830;background:#fff}
+  border:1px solid #222;background:radial-gradient(circle at 50% 30%,#fff,#d8d8d8);box-shadow:0 1px 2px rgba(0,0,0,.6)}
 
-/* Footer: placement and the engraved glyph buttons. */
+/* Footer: an Aqua popup and round jelly buttons; the throbbing blue default button creates. */
 footer {display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px}
 footer .placement {flex:1 1 190px}
 footer .glyphs {flex:0 0 auto}
 footer #status {flex:1 0 100%}
-.placement {display:flex;align-items:center;gap:8px;color:var(--muted)}
-.placement select {flex:1;min-width:128px;height:23px;border:0;border-radius:3px;background:#161617;color:var(--pill-ink);padding:0 6px;box-shadow:inset 0 1px 3px #000}
-.glyphs {display:flex;align-items:center;gap:9px}
+.placement {display:flex;align-items:center;gap:8px;color:#000;font:12px var(--ui)}
+.placement select {flex:1;min-width:128px;height:22px;border:1px solid var(--clear-rim);border-radius:999px;padding:0 34px 0 13px;
+  color:#000;font:12px var(--ui);-webkit-appearance:none;appearance:none;box-shadow:var(--rim-shadow);
+  background:
+    var(--arrows) calc(100% - 10px) 50%/8px 13px no-repeat,
+    linear-gradient(180deg,transparent 0 1px,rgba(255,255,255,.95) 1px,rgba(255,255,255,.6) 48%,transparent 48.5%) 100% 0/26px 100% no-repeat,
+    linear-gradient(var(--blue-rim),var(--blue-rim)) calc(100% - 26px) 0/1px 100% no-repeat,
+    radial-gradient(ellipse 13px 60% at calc(100% - 13px) 100%,rgba(196,241,255,.95),rgba(120,200,255,0)) 100% 0/26px 100% no-repeat,
+    linear-gradient(180deg,#0a3fa6 0,#1557c9 22%,#2f7ee8 55%,#5aaefc 82%,#8fd3ff 100%) 100% 0/26px 100% no-repeat,
+    linear-gradient(180deg,transparent 0 1px,rgba(255,255,255,.97) 1px,rgba(255,255,255,.75) 46%,transparent 46.5%) 5px 0/calc(100% - 36px) 100% no-repeat,
+    var(--clear-body)}
+.placement select option {font:12px var(--ui)}
+.glyphs {display:flex;align-items:center;gap:7px}
 .glyphs-gap {flex:1}
-.glyph {width:27px;height:27px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;color:var(--silver);background:transparent;
-  box-shadow:inset 1px 1px 2px rgba(0,0,0,.75),inset -1px -1px 1px rgba(235,242,252,.22)}
-.glyph svg {width:19px;height:19px;fill:currentColor;filter:drop-shadow(0 1px 0 rgba(0,0,0,.6))}
-.glyph:hover:not(:disabled) {color:#fff}
-.glyph.apply {width:34px;height:34px;color:#fff;background:radial-gradient(circle at 38% 30%,#b9d0f1,var(--studio-2) 50%,var(--studio) 72%,#1b3460);
-  box-shadow:0 0 12px var(--ember-soft),0 2px 4px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.5)}
-.glyph.apply svg {width:22px;height:22px;filter:none}
-#status {min-height:15px;color:var(--muted);font-size:10.5px;line-height:1.4}
-#status[data-error=true] {color:#ffb4ae}
+.glyph {width:27px;height:27px;padding:0;border-radius:50%;display:grid;place-items:center;color:#000;
+  background:
+    radial-gradient(circle at 50% 100%,rgba(255,255,255,1),rgba(255,255,255,0) 60%),
+    radial-gradient(circle at 50% 40%,#bdbdbd,#d6d6d6 55%,#f2f2f2 90%)}
+.glyph svg {width:17px;height:17px;fill:currentColor;position:relative}
+.glyph.apply {width:38px;height:38px;color:#fff;
+  background:radial-gradient(circle at 50% 100%,rgba(196,241,255,1),rgba(120,200,255,0) 62%),radial-gradient(circle at 50% 40%,#0a3fa6,#1557c9 35%,#2f7ee8 72%,#7cc6ff 100%)}
+.glyph.apply:not(:disabled) {animation:aqua-throb 1.6s ease-in-out infinite}
+.glyph.apply svg {width:22px;height:22px;filter:drop-shadow(0 -1px 0 rgba(0,0,0,.5))}
+/* The default button's throb. */
+@keyframes aqua-throb {50% {filter:brightness(1.22) saturate(1.15)}}
+@media (prefers-reduced-motion:reduce) {.pill.accent,.glyph.apply:not(:disabled) {animation:none}}
+#status {min-height:15px;color:var(--muted);font:11px/1.4 var(--ui)}
+#status[data-error=true] {color:#b3261e}
 
-/* Preferences sheet. */
-.prefs {width:min(330px,92vw);padding:0;border:0;border-radius:6px;color:var(--pill-ink);
-  background:linear-gradient(160deg,#4d525a,#2c2f34);box-shadow:0 12px 40px rgba(0,0,0,.75),inset 1px 1px 0 var(--edge-hi)}
-.prefs::backdrop {background:rgba(0,0,0,.45)}
-.prefs form {padding:12px 16px 14px}
-.prefs h2 {margin:4px -16px 8px;padding:4px 16px;font:italic 700 14px var(--serif);color:var(--silver-hi);background:rgba(0,0,0,.28)}
+/* Preferences: an Aqua sheet. */
+.prefs {width:min(330px,92vw);padding:0;border:1px solid #7a7a7a;border-radius:0 0 7px 7px;color:#000;background:var(--pinstripe);
+  box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.prefs::backdrop {background:rgba(0,0,0,.2)}
+.prefs form {padding:12px 16px 14px;font:12px var(--ui)}
+.prefs h2 {margin:4px 0 8px;font:bold 13px var(--ui);color:#000}
 .prefs .check,.prefs .radios label {display:flex;align-items:center;gap:7px;margin:5px 0}
 .radios {display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
 .radios input[type=color] {width:22px;height:18px;padding:0;border:0;background:none}
-.prefs input {accent-color:var(--ember)}
-.prefs-buttons {display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+.prefs input {accent-color:#2f7ee8}
+.prefs-buttons {display:flex;justify-content:flex-end;gap:10px;margin-top:12px}
+
+/* The tribute: a dark stage with a pool of warm light behind the words, as in Burg Theater.
+   A click or Esc closes it. */
+@font-face {font-family:"Classic Word";src:local("HelveticaNeue-CondensedBlack"),local("Helvetica Neue Condensed Black");font-weight:900}
+.tribute {position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;gap:14px;padding:30px 26px 20px;
+  overflow-y:auto;cursor:pointer;color-scheme:dark;
+  background:
+    linear-gradient(180deg,transparent 70%,rgba(5,15,77,.8)),
+    radial-gradient(circle at 50% 35%,#33261a,#000 75%),#000}
+.tribute[hidden] {display:none}
+.tribute:focus {outline:none}
+.tribute-text {width:100%;max-width:520px;margin:auto 0}
+.tribute h2 {margin:0 0 12px;font:900 32px/1 "Classic Word","Arial Narrow",sans-serif;color:#ebebeb}
+.tribute p {margin:0 0 11px;font:500 12.5px/1.5 Futura,"Century Gothic",sans-serif;color:#b3b3b3}
+.tribute p.lead {font:700 14px/1.45 Futura,"Century Gothic",sans-serif;color:#d9d9d9}
+.signature {flex:none;display:block;opacity:.7;transition:opacity .15s}
+.signature:hover,.signature:focus-visible {opacity:1}
+.signature img {display:block;height:46px;width:auto}
+
 @media(max-width:320px) {.grid{grid-template-columns:1fr} .brand{display:none}}

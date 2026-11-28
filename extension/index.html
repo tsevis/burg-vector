@@ -8,10 +8,8 @@
 <body>
 <div class="frame">
   <header class="masthead">
-    <div class="emblem" aria-hidden="true">
-      <svg viewBox="0 0 40 40"><path d="M11 9h11a7 7 0 0 1 2.8 13.4A7.5 7.5 0 0 1 22.5 31H11z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><path d="M6 33L34 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-    </div>
-    <div class="brand"><span>Burg</span> Vector</div>
+    <button id="logo" class="logo" type="button" title="A tribute to Kai Krause" aria-label="A tribute to Kai Krause" aria-haspopup="dialog"><img src="images/burg-balloon.png" alt=""></button>
+    <div class="brand"><span>Burg</span>Vector</div>
     <label class="plaque" title="Choose an effect"><span id="effect-name">3D Transform</span><select id="effect" aria-label="Effect"></select></label>
   </header>
 
@@ -81,9 +79,20 @@
   </form>
 </dialog>
 
+<div id="tribute" class="tribute" role="dialog" aria-modal="true" aria-labelledby="tribute-title" tabindex="-1" hidden>
+  <div class="tribute-text">
+    <h2 id="tribute-title">A Tribute</h2>
+    <p class="lead">Burg Vector exists because of Kai Krause and the tools he made.</p>
+    <p>In the 1990s Kai and his team at MetaTools, later MetaCreations, made software that nobody else would have made. Kai’s Power Tools, Bryce, Goo, Soap, Power Show and KPT Vector Effects did not hide behind dialogs. They put their controls on glowing spheres and odd little dials, and they made you want to play before you knew what you were making.</p>
+    <p>Those tools stopped running long ago, but the feeling they gave never went away: nudging a control, asking for a random variation, and getting something you would not have drawn yourself. Burg Vector is written out of that nostalgia. It rebuilds the idea for today’s Illustrator and keeps the rule the old filters followed: whatever you make stays editable vector artwork.</p>
+    <p>Thank you, Kai, and everyone at MetaTools and MetaCreations, for showing that software can have a personality.</p>
+  </div>
+  <a id="signature" class="signature" href="https://tsevis.com" title="tsevis.com" aria-label="Tsevis, opens tsevis.com"><img src="images/tsevis-signature.png" alt=""></a>
+</div>
+
 <script src="vendor/clipper.js"></script><script src="catalog.js"></script><script src="geometry.js"></script>
 <script src="paint.js"></script><script src="path-effects.js"></script><script src="extrude.js"></script>
 <script src="light-effects.js"></script><script src="sketch.js"></script><script src="effects.js"></script>
 <script src="explore.js"></script><script src="render.js"></script><script src="widgets.js"></script>
-<script src="settings.js"></script><script src="stage.js"></script><script src="panel.js"></script>
+<script src="settings.js"></script><script src="stage.js"></script><script src="panel.js"></script><script src="tribute.js"></script>
 </body></html>
