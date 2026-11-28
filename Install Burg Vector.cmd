@@ -1,6 +1,6 @@
 @echo off
 setlocal EnableExtensions DisableDelayedExpansion
-set "version=0.3.2"
+set "version=0.4.0"
 set "package=%~dp0Burg Vector.zxp"
 set "installerPath=Adobe\Adobe Desktop Common\RemoteComponents\UPI\UnifiedPluginInstallerAgent\UnifiedPluginInstallerAgent.exe"
 set "agent="

@@ -6,13 +6,13 @@ Select artwork and the panel previews it live. Drag across a control, move the l
 
 ![The Burg Vector panel in Explore mode, with nine 3D variations of a white figure on a blue block, beside the finished extrusion in Illustrator](screenshots/panel-3d-transform-result.png)
 
-**Status: in use on macOS.** All thirteen effects are tested end to end in Illustrator 30.8.2: each result is written into a real document, read back and compared anchor by anchor and handle by handle. Version 0.3.2 also installs in Illustrator 2027 (31.0), where the effects have not yet been tested end to end. The Windows installer is built but has not yet been tried with Illustrator on Windows. Free and open source under the [MIT License](LICENSE).
+**Status: in use on macOS.** All thirteen effects are tested end to end in Illustrator 30.8.2: each result is written into a real document, read back and compared anchor by anchor and handle by handle. Since 0.3.2 it also installs in Illustrator 2027 (31.0), where the effects have not yet been tested end to end. The Windows installer is built but has not yet been tried with Illustrator on Windows. Free and open source under the [MIT License](LICENSE).
 
 [Install Burg Vector](#installation) · [Try the pictured extrusion](#try-the-pictured-extrusion) · [Screenshot gallery](#one-figure-six-effects) · [All 13 effects](#effect-guide) · [Why this exists](#why-this-exists)
 
 ## Installation
 
-Version **0.3.2** targets desktop Illustrator **2026 (30.x)** and **2027 (31.x)** and Adobe’s CEP 12 panel runtime. The signed extension is [Burg Vector.zxp](Burg%20Vector.zxp). For macOS, choose **Code → Download ZIP** on the repository home page and extract the archive. For Windows, use the installer ZIP below.
+Version **0.4.0** targets desktop Illustrator **2026 (30.x)** and **2027 (31.x)** and Adobe’s CEP 12 panel runtime. The signed extension is [Burg Vector.zxp](Burg%20Vector.zxp). For macOS, choose **Code → Download ZIP** on the repository home page and extract the archive. For Windows, use the installer ZIP below.
 
 | Platform | Status |
 | --- | --- |
@@ -27,16 +27,16 @@ Version **0.3.2** targets desktop Illustrator **2026 (30.x)** and **2027 (31.x)*
 
 ### Windows x64
 
-**[Download the Windows installer for Burg Vector 0.3.2 (ZIP)](https://github.com/tsevis/burg-vector/releases/download/v0.3.2/Burg-Vector-0.3.2-Windows.zip)**
+**[Download the Windows installer for Burg Vector 0.4.0 (ZIP)](https://github.com/tsevis/burg-vector/releases/download/v0.4.0/Burg-Vector-0.4.0-Windows.zip)**
 
 1. Install Illustrator 2026 (30.x) or 2027 (31.x) and sign in to Creative Cloud Desktop.
 2. Right-click the downloaded ZIP and choose **Extract All**. Open the extracted folder and double-click **Install Burg Vector.cmd**. Keep **Burg Vector.zxp** alongside it.
-3. Wait for **Burg Vector 0.3.2 is installed**. Save your work, restart Illustrator, and choose **Window → Extensions → Burg Vector**.
+3. Wait for **Burg Vector 0.4.0 is installed**. Save your work, restart Illustrator, and choose **Window → Extensions → Burg Vector**.
 4. Select a filled rectangle, choose **3D Transform**, and click **Create vector artwork**. A new group beside the rectangle confirms the panel can read and write artwork in Illustrator.
 
 The installer calls Adobe’s Unified Plugin Installer Agent and checks that Creative Cloud lists the installed version. If it cannot find the Adobe installer, open or update Creative Cloud Desktop, sign in, and try again. If Adobe reports an error, its message stays in the installer window until you press a key. [Adobe’s installation instructions](https://helpx.adobe.com/creative-cloud/apps/integration-with-other-apps/manage-plugins/install-plugins-using-upia-tool.html)
 
-To remove the extension, use **Manage plugins** in Creative Cloud Desktop. This build uses a self-signed development certificate. Version 0.3.2 is signed with a different certificate from 0.3.1: if the installer will not update 0.3.1, remove it in **Manage plugins** first and run the installer again.
+To remove the extension, use **Manage plugins** in Creative Cloud Desktop. This build uses a self-signed development certificate. Versions from 0.3.2 on are signed with a different certificate from 0.3.1: if the installer will not update 0.3.1, remove it in **Manage plugins** first and run the installer again.
 
 ## Try the pictured extrusion
 
@@ -47,7 +47,7 @@ To remove the extension, use **Manage plugins** in Creative Cloud Desktop. This 
 
 ## One figure, six effects
 
-Each screenshot is the panel with the same three objects selected. Most are in **Explore** mode: the framed centre tile is the current setting and the eight around it are its variations. Click any screenshot to see it at full size.
+Each screenshot is the panel with the same three objects selected. Most are in **Explore** mode: the framed centre tile is the current setting and the eight around it are its variations. Click any screenshot to see it at full size. These screenshots show the 0.3 interface; the effects are unchanged in 0.4.
 
 | 3D Transform | Warp Frame |
 | --- | --- |
@@ -84,7 +84,11 @@ Each screenshot is the panel with the same three objects selected. Most are in *
 
 ## The panel
 
-Every control is a glossy pill that works as a slider, in the spirit of Kai Krause’s tools. **Click or drag along a pill** to set its value, hold **Shift** for fine steps from where it is, or double-click it to type a value. Drag the highlight on the sphere to move the light. Blue handles in the preview move centres, corners and the 3D axis origin.
+Since 0.4.0 the panel is dressed in Mac OS X 10.0 Aqua: pinstripes, lickable jelly capsules, blue gel for the chosen and default controls, popups with a blue arrow cap and a ribbed blue scroller. Every control is a capsule with an Aqua slider along its foot. **Click or drag along a capsule** to set its value, hold **Shift** for fine steps from where it is, or double-click it to type a value. Drag the highlight on the sphere to move the light. Blue handles in the preview move centres, corners and the 3D axis origin.
+
+![The Burg Vector 0.4 panel in Aqua, showing 3D Transform with a sample gear in the preview, sliders with blue jelly knobs and the blue Create button](screenshots/panel-aqua.jpg)
+
+Click the balloon figure beside the name to open **A Tribute**, a page of thanks to Kai Krause and the tools he made, as in Burg Theater. A click or Esc closes it.
 
 The panel fits itself to its height. Spare room goes to the preview; in a short panel the preview shrinks first and then the settings scroll. Click a section heading, such as *Bevel*, to fold it away; each effect remembers its folded sections.
 
