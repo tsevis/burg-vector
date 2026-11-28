@@ -23,7 +23,7 @@ Version **0.4.1** targets desktop Illustrator **2026 (30.x)** and **2027 (31.x)*
 
 1. Open Creative Cloud Desktop and sign in.
 2. In the extracted folder, double-click **Install Burg Vector.command**. Keep it next to **Burg Vector.zxp**. If macOS blocks it because the developer cannot be verified, open **System Settings → Privacy & Security**, click **Open Anyway** for the installer, and confirm.
-3. After the installer reports success, restart Illustrator and choose **Window → Extensions → Burg Vector**.
+3. Wait for **Burg Vector 0.4.1 is installed**, then restart Illustrator and choose **Window → Extensions → Burg Vector**. The installer confirms the version in Creative Cloud’s list before it says so. If it reports a problem instead, it explains it: Adobe’s status **-411** means Burg Vector does not support that Illustrator, which for Illustrator 2027 means an older download from before 0.3.2.
 
 ### Windows x64
 
