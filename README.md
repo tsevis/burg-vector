@@ -2,17 +2,17 @@
 
 An Illustrator panel with thirteen vector effects — extrude, warp, fracture, inset, sketch, glow and more — whose results are always plain, editable paths. A homage to **KPT Vector Effects**, Kai Krause’s plug-ins that once turned Illustrator into a playground.
 
-Select artwork and the panel previews it live. Drag across a control, move the light on its sphere, let **Explore** breed variations, then press **✓** to create the artwork. Nothing is a live effect or a raster: the result is a group of ordinary paths you can recolour, ungroup and keep editing. Below, the panel is in Explore mode beside the finished extrusion. The blue block and white figure were extruded together; the long ridges are the side walls of the figure itself.
+Select artwork and the panel previews it live. Drag across a control, move the light on its sphere, let **Explore** breed variations, then press **✓** to create the artwork. Nothing is a live effect or a raster: the result is a group of ordinary paths you can recolour, ungroup and keep editing. Below, the panel previews a 3D extrusion of a white figure on a blue block. Both were extruded together; the grey ridges are the side walls of the figure itself.
 
-![The Burg Vector panel in Explore mode, with nine 3D variations of a white figure on a blue block, beside the finished extrusion in Illustrator](screenshots/panel-3d-transform-result.png)
+![The Burg Vector panel in Illustrator, in its Aqua look, previewing a 3D extrusion of a white figure on a blue block above sliders with blue jelly knobs](screenshots/panel-3d-transform.png)
 
 **Status: in use on macOS.** All thirteen effects are tested end to end in Illustrator 30.8.2: each result is written into a real document, read back and compared anchor by anchor and handle by handle. Since 0.3.2 it also installs in Illustrator 2027 (31.0), where the effects have not yet been tested end to end. The Windows installer is built but has not yet been tried with Illustrator on Windows. Free and open source under the [MIT License](LICENSE).
 
-[Install Burg Vector](#installation) · [Try the pictured extrusion](#try-the-pictured-extrusion) · [Screenshot gallery](#one-figure-six-effects) · [All 13 effects](#effect-guide) · [Why this exists](#why-this-exists)
+[Install Burg Vector](#installation) · [Try a 3D extrusion](#try-a-3d-extrusion) · [Screenshot gallery](#one-figure-six-effects) · [All 13 effects](#effect-guide) · [Why this exists](#why-this-exists)
 
 ## Installation
 
-Version **0.4.0** targets desktop Illustrator **2026 (30.x)** and **2027 (31.x)** and Adobe’s CEP 12 panel runtime. The signed extension is [Burg Vector.zxp](Burg%20Vector.zxp). For macOS, choose **Code → Download ZIP** on the repository home page and extract the archive. For Windows, use the installer ZIP below.
+Version **0.4.1** targets desktop Illustrator **2026 (30.x)** and **2027 (31.x)** and Adobe’s CEP 12 panel runtime. The signed extension is [Burg Vector.zxp](Burg%20Vector.zxp). For macOS, choose **Code → Download ZIP** on the repository home page and extract the archive. For Windows, use the installer ZIP below.
 
 | Platform | Status |
 | --- | --- |
@@ -27,27 +27,27 @@ Version **0.4.0** targets desktop Illustrator **2026 (30.x)** and **2027 (31.x)*
 
 ### Windows x64
 
-**[Download the Windows installer for Burg Vector 0.4.0 (ZIP)](https://github.com/tsevis/burg-vector/releases/download/v0.4.0/Burg-Vector-0.4.0-Windows.zip)**
+**[Download the Windows installer for Burg Vector 0.4.1 (ZIP)](https://github.com/tsevis/burg-vector/releases/download/v0.4.1/Burg-Vector-0.4.1-Windows.zip)**
 
 1. Install Illustrator 2026 (30.x) or 2027 (31.x) and sign in to Creative Cloud Desktop.
 2. Right-click the downloaded ZIP and choose **Extract All**. Open the extracted folder and double-click **Install Burg Vector.cmd**. Keep **Burg Vector.zxp** alongside it.
-3. Wait for **Burg Vector 0.4.0 is installed**. Save your work, restart Illustrator, and choose **Window → Extensions → Burg Vector**.
+3. Wait for **Burg Vector 0.4.1 is installed**. Save your work, restart Illustrator, and choose **Window → Extensions → Burg Vector**.
 4. Select a filled rectangle, choose **3D Transform**, and click **Create vector artwork**. A new group beside the rectangle confirms the panel can read and write artwork in Illustrator.
 
 The installer calls Adobe’s Unified Plugin Installer Agent and checks that Creative Cloud lists the installed version. If it cannot find the Adobe installer, open or update Creative Cloud Desktop, sign in, and try again. If Adobe reports an error, its message stays in the installer window until you press a key. [Adobe’s installation instructions](https://helpx.adobe.com/creative-cloud/apps/integration-with-other-apps/manage-plugins/install-plugins-using-upia-tool.html)
 
 To remove the extension, use **Manage plugins** in Creative Cloud Desktop. This build uses a self-signed development certificate. Versions from 0.3.2 on are signed with a different certificate from 0.3.1: if the installer will not update 0.3.1, remove it in **Manage plugins** first and run the installer again.
 
-## Try the pictured extrusion
+## Try a 3D extrusion
 
 1. Select a filled silhouette and its background together. The preview follows the selection automatically. For lettering, make an outlined copy first.
-2. Choose **3D Transform**. The screenshot uses **Rotate X 31°**, **Y 31°**, **Z 40°**, **Extrusion 166 pt**, **Perspective 85%**, **Axis origin Y 29%**, **Complexity 10**, **Light source 68°**, **Metallic 40%**, **Whitepoint 34%** and **Blackpoint 100%**. For a longer extrusion, drag across **Extrusion** up to **3,600 pt**, or double-click it and type any whole-point depth. The control moves by 1 pt through 180 pt and by 20 pt beyond it.
+2. Choose **3D Transform**. For a long, dramatic extrusion, try **Rotate X 31°**, **Y 31°**, **Z 40°**, **Extrusion 166 pt**, **Perspective 85%**, **Axis origin Y 29%**, **Complexity 10**, **Light source 68°**, **Metallic 40%**, **Whitepoint 34%** and **Blackpoint 100%**. For a longer extrusion, drag across **Extrusion** up to **3,600 pt**, or double-click it and type any whole-point depth. The control moves by 1 pt through 180 pt and by 20 pt beyond it.
 3. Use **Show original** to compare. Choose **Beside original** and click **Create vector artwork** to place a new group 18 pt to the right, on the source layer. **Over original** uses the source coordinates and keeps the original artwork underneath.
 4. Illustrator selects the new group. You can ungroup it to edit a face, apply a different effect to the whole result, or reselect the original to try another version.
 
 ## One figure, six effects
 
-Each screenshot is the panel with the same three objects selected. Most are in **Explore** mode: the framed centre tile is the current setting and the eight around it are its variations. Click any screenshot to see it at full size. These screenshots show the 0.3 interface; the effects are unchanged in 0.4.
+Each screenshot is the panel with the same three objects selected. Most are in **Explore** mode: the framed centre tile is the current setting and the eight around it are its variations. Click any screenshot to see it at full size.
 
 | 3D Transform | Warp Frame |
 | --- | --- |
@@ -56,13 +56,13 @@ Each screenshot is the panel with the same three objects selected. Most are in *
 
 | Fracture | Color Shift |
 | --- | --- |
-| [![Fracture breaking the figure and its block into separated blue and white cells](screenshots/fracture.png)](screenshots/fracture.png) | [![Explore mode showing nine colour variations of the figure, from deep blue to red](screenshots/explore-color-shift.png)](screenshots/explore-color-shift.png) |
+| [![Fracture breaking the figure and its block into separated blue and white cells](screenshots/fracture.png)](screenshots/fracture.png) | [![Explore mode showing nine colour variations of the figure, from grey, green and white to purple and deep blue](screenshots/explore-color-shift.png)](screenshots/explore-color-shift.png) |
 | **Cells** with 14 fragments, 12 pt separation and 8° rotation scatter. Grout gap, gravity and colour jitter sit under **Pieces**. | Hue, saturation and the new colorize, posterize and randomize settings, explored from one blue figure. |
 
 | Sketch | Neon |
 | --- | --- |
-| [![Explore mode showing nine sketched figures, several with cross-hatching inside the blue block](screenshots/explore-sketch.png)](screenshots/explore-sketch.png) | [![Explore mode showing nine neon versions of the figure with soft white glows](screenshots/explore-neon.png)](screenshots/explore-neon.png) |
-| **Cross-hatch** at 52° and 5.5 pt spacing, clipped inside each shape, with one rough pen pass over the outlines. | Tube width, glow bands, intensity and falloff varied together, from a thin filament to a full bloom. |
+| [![Explore mode showing nine sketched figures, several scribbled over with rough pen passes](screenshots/explore-sketch.png)](screenshots/explore-sketch.png) | [![Explore mode showing nine neon versions of the figure with soft white glows](screenshots/explore-neon.png)](screenshots/explore-neon.png) |
+| Roughness, pen width and pen passes varied together, from a clean trace to an outline scribbled over again and again. **Hatching** adds cross-hatch clipped inside each shape. | Tube width, glow bands, intensity and falloff varied together, from a thin filament to a full bloom. |
 
 ## Effect guide
 
@@ -86,11 +86,9 @@ Each screenshot is the panel with the same three objects selected. Most are in *
 
 Since 0.4.0 the panel is dressed in Mac OS X 10.0 Aqua: pinstripes, lickable jelly capsules, blue gel for the chosen and default controls, popups with a blue arrow cap and a ribbed blue scroller. Every control is a capsule with an Aqua slider along its foot. **Click or drag along a capsule** to set its value, hold **Shift** for fine steps from where it is, or double-click it to type a value. Drag the highlight on the sphere to move the light. Blue handles in the preview move centres, corners and the 3D axis origin.
 
-![The Burg Vector 0.4 panel in Aqua, showing 3D Transform with a sample gear in the preview, sliders with blue jelly knobs and the blue Create button](screenshots/panel-aqua.jpg)
-
 Click the balloon figure beside the name to open **A Tribute**, a page of thanks to Kai Krause and the tools he made, as in Burg Theater. A click or Esc closes it.
 
-The panel fits itself to its height. Spare room goes to the preview; in a short panel the preview shrinks first and then the settings scroll. Click a section heading, such as *Bevel*, to fold it away; each effect remembers its folded sections.
+The preview takes about half the panel’s height and the settings scroll beneath it, so Explore’s nine tiles stay large; only a very short panel makes the preview smaller. Click a section heading, such as *Bevel*, to fold it away; each effect remembers its folded sections.
 
 - **Tweak and Explore.** Tweak is for adjusting one setting at a time. Explore fills the preview with eight variations around the current settings; click one to adopt it and breed again from there. **Mutation** sets how adventurous the children are, and **New family** rolls another set.
 - **Presets.** The ▾ button above the preview opens the presets, drawn as thumbnails of your own artwork. ⊕ adds the current settings under a name, ⊖ removes the selected one, and ⊘ returns to the defaults. The dice button previews a small variation; **Before variation** in the presets takes you back.
