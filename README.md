@@ -6,17 +6,17 @@ Select artwork and the panel previews it live. Drag across a control, move the l
 
 ![The Burg Vector panel in Explore mode, with nine 3D variations of a white figure on a blue block, beside the finished extrusion in Illustrator](screenshots/panel-3d-transform-result.png)
 
-**Status: in use on macOS.** All thirteen effects are tested end to end in Illustrator 30.8.2: each result is written into a real document, read back and compared anchor by anchor and handle by handle. The Windows installer is built but has not yet been tried with Illustrator on Windows. Free and open source under the [MIT License](LICENSE).
+**Status: in use on macOS.** All thirteen effects are tested end to end in Illustrator 30.8.2: each result is written into a real document, read back and compared anchor by anchor and handle by handle. Version 0.3.2 also installs in Illustrator 2027 (31.0), where the effects have not yet been tested end to end. The Windows installer is built but has not yet been tried with Illustrator on Windows. Free and open source under the [MIT License](LICENSE).
 
 [Install Burg Vector](#installation) · [Try the pictured extrusion](#try-the-pictured-extrusion) · [Screenshot gallery](#one-figure-six-effects) · [All 13 effects](#effect-guide) · [Why this exists](#why-this-exists)
 
 ## Installation
 
-Version **0.3.1** targets desktop Illustrator **2026 (30.x)** and Adobe’s CEP 12 panel runtime. The signed extension is [Burg Vector.zxp](Burg%20Vector.zxp). For macOS, choose **Code → Download ZIP** on the repository home page and extract the archive. For Windows, use the installer ZIP below.
+Version **0.3.2** targets desktop Illustrator **2026 (30.x)** and **2027 (31.x)** and Adobe’s CEP 12 panel runtime. The signed extension is [Burg Vector.zxp](Burg%20Vector.zxp). For macOS, choose **Code → Download ZIP** on the repository home page and extract the archive. For Windows, use the installer ZIP below.
 
 | Platform | Status |
 | --- | --- |
-| macOS | Installed and tested in Illustrator 30.8.2, including all thirteen effects and a 3,600 pt extrusion. |
+| macOS | Installed and tested in Illustrator 30.8.2, including all thirteen effects and a 3,600 pt extrusion. Installs in Illustrator 31.0; the effects there are not yet tested end to end. |
 | Windows x64 (Intel or AMD) | The installer was exercised on Windows with simulated Adobe installer responses. End-to-end installation and effects in Illustrator on Windows still need verification. |
 
 ### macOS
@@ -27,16 +27,16 @@ Version **0.3.1** targets desktop Illustrator **2026 (30.x)** and Adobe’s CEP 
 
 ### Windows x64
 
-**[Download the Windows installer for Burg Vector 0.3.1 (ZIP)](https://github.com/tsevis/burg-vector/releases/download/v0.3.1/Burg-Vector-0.3.1-Windows.zip)**
+**[Download the Windows installer for Burg Vector 0.3.2 (ZIP)](https://github.com/tsevis/burg-vector/releases/download/v0.3.2/Burg-Vector-0.3.2-Windows.zip)**
 
-1. Install Illustrator 2026 (30.x) and sign in to Creative Cloud Desktop.
+1. Install Illustrator 2026 (30.x) or 2027 (31.x) and sign in to Creative Cloud Desktop.
 2. Right-click the downloaded ZIP and choose **Extract All**. Open the extracted folder and double-click **Install Burg Vector.cmd**. Keep **Burg Vector.zxp** alongside it.
-3. Wait for **Burg Vector 0.3.1 is installed**. Save your work, restart Illustrator, and choose **Window → Extensions → Burg Vector**.
+3. Wait for **Burg Vector 0.3.2 is installed**. Save your work, restart Illustrator, and choose **Window → Extensions → Burg Vector**.
 4. Select a filled rectangle, choose **3D Transform**, and click **Create vector artwork**. A new group beside the rectangle confirms the panel can read and write artwork in Illustrator.
 
 The installer calls Adobe’s Unified Plugin Installer Agent and checks that Creative Cloud lists the installed version. If it cannot find the Adobe installer, open or update Creative Cloud Desktop, sign in, and try again. If Adobe reports an error, its message stays in the installer window until you press a key. [Adobe’s installation instructions](https://helpx.adobe.com/creative-cloud/apps/integration-with-other-apps/manage-plugins/install-plugins-using-upia-tool.html)
 
-To remove the extension, use **Manage plugins** in Creative Cloud Desktop. This build uses a self-signed development certificate.
+To remove the extension, use **Manage plugins** in Creative Cloud Desktop. This build uses a self-signed development certificate. Version 0.3.2 is signed with a different certificate from 0.3.1: if the installer will not update 0.3.1, remove it in **Manage plugins** first and run the installer again.
 
 ## Try the pictured extrusion
 

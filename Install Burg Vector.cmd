@@ -1,12 +1,12 @@
 @echo off
 setlocal EnableExtensions DisableDelayedExpansion
-set "version=0.3.1"
+set "version=0.3.2"
 set "package=%~dp0Burg Vector.zxp"
 set "installerPath=Adobe\Adobe Desktop Common\RemoteComponents\UPI\UnifiedPluginInstallerAgent\UnifiedPluginInstallerAgent.exe"
 set "agent="
 set "result=1"
 
-echo Burg Vector %version% for Adobe Illustrator 2026
+echo Burg Vector %version% for Adobe Illustrator 2026 and 2027
 echo.
 if not exist "%package%" goto missingPackage
 
@@ -45,7 +45,7 @@ goto finish
 :unconfirmed
 set "result=1"
 echo Adobe did not list Burg Vector %version% among the installed extensions.
-echo Check Adobe's message above and confirm that Illustrator 2026 is installed.
+echo Check Adobe's message above and confirm that Illustrator 2026 or 2027 is installed.
 
 :finish
 echo.
